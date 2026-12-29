@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>교육혁신팀 비품 대여 안내 (초안)</title>
+<style>
+  :root { --main:#1f4e8c; --bg:#f4f6f9; --line:#d8dee8; --warn:#fff3c4; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"맑은 고딕",sans-serif; background:var(--bg); color:#222; line-height:1.6; word-break:keep-all; }
+  header { background:var(--main); color:#fff; padding:28px 16px; }
+  header div, main { max-width:760px; margin:0 auto; }
+  main { padding:16px; }
+  h1 { margin:0; font-size:1.6rem; }
+  h2 { font-size:1.15rem; color:var(--main); margin:0 0 12px; }
+  section { background:#fff; border:1px solid var(--line); border-radius:10px; padding:18px; margin-bottom:16px; }
+  ol { margin:0; padding-left:22px; }
+  table { width:100%; border-collapse:collapse; }
+  th, td { border:1px solid var(--line); padding:8px; text-align:left; vertical-align:top; }
+  th { background:#e8eef7; }
+  .todo { background:var(--warn); border-radius:4px; padding:0 4px; white-space:nowrap; }
+  @media (max-width:520px) {
+    #items thead { display:none; }
+    #items tr, #items td { display:block; }
+    #items tr { border:1px solid var(--line); margin-bottom:10px; }
+    #items td { border:0; }
+    #items td::before { content:attr(data-label) ": "; font-weight:bold; }
+  }
+</style>
+</head>
+<body>
+<header><div>
+  <h1>교육혁신팀 비품 대여</h1>
+  <p>다른 부서 교직원을 위한 비품 대여 안내입니다. (초안)</p>
+</div></header>
+<main>
+  <section>
+    <h2>빌리는 순서</h2>
+    <ol id="steps"></ol>
+  </section>
+  <section>
+    <h2>빌릴 수 있는 비품</h2>
+    <table id="items">
+      <thead><tr><th>품목</th><th>수량</th><th>대여 기간</th><th>비고</th></tr></thead>
+      <tbody></tbody>
+    </table>
+    <p>강의실·회의실의 음향·빔프로젝터는 시설 예약 시스템에서 예약할 때 함께 신청합니다.</p>
+  </section>
+  <section>
+    <h2>대여 규칙</h2>
+    <table><tbody id="rules"></tbody></table>
+  </section>
+  <section>
+    <h2>문의</h2>
+    <p id="contact"></p>
+  </section>
+</main>
+<script>
+// ▼▼ 내용은 여기만 고치면 됩니다. "[확인 필요]"를 실제 내용으로 바꾸세요. ▼▼
+const Q = "[확인 필요]";
+const STEPS = [
+  ["확인", "아래 표에서 빌릴 비품을 확인합니다."],
+  ["신청", "신청 방법: " + Q],
+  ["승인", "승인자: " + Q],
+  ["수령", "수령 장소와 시간: " + Q],
+  ["반납", "반납 장소: " + Q]
+];
+const ITEMS = [   // [품목, 수량, 대여 기간, 비고]
+  [Q, Q, Q, Q],
+  [Q, Q, Q, Q],
+  [Q, Q, Q, Q]
+];
+const RULES = [
+  ["대여 대상", "다른 부서 교직원 (세부 조건 " + Q + ")"],
+  ["대여 기간과 연장", Q],
+  ["승인자", Q],
+  ["파손·분실", Q],
+  ["반납 장소", Q]
+];
+const CONTACT = "담당: " + Q;   // 이름·연락처 대신 직함만 적습니다.
+// ▲▲ 여기까지 ▲▲
+
+function fill(el, text) {
+  text.split(Q).forEach((part, i) => {
+    if (i) { const m = document.createElement("span"); m.className = "todo"; m.textContent = Q; el.append(m); }
+    el.append(part);
+  });
+  return el;
+}
+const make = tag => document.createElement(tag);
+STEPS.forEach(([name, text]) => {
+  const li = make("li"), b = make("b");
+  b.textContent = name + " · ";
+  li.append(b);
+  document.getElementById("steps").append(fill(li, text));
+});
+const labels = ["품목", "수량", "대여 기간", "비고"];
+ITEMS.forEach(row => {
+  const tr = make("tr");
+  row.forEach((v, i) => { const td = make("td"); td.dataset.label = labels[i]; tr.append(fill(td, v)); });
+  document.querySelector("#items tbody").append(tr);
+});
+RULES.forEach(([k, v]) => {
+  const tr = make("tr"), th = make("th");
+  th.textContent = k;
+  tr.append(th, fill(make("td"), v));
+  document.getElementById("rules").append(tr);
+});
+fill(document.getElementById("contact"), CONTACT);
+</script>
+</body>
+</html>
